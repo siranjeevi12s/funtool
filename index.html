@@ -1,0 +1,85 @@
+<!DOCTYPE html> 
+<html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Canvas JS</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="toolbar">
+
+        <h2>trainig js </h2>
+
+        <div class="colors">
+
+            <button class="color blue" data-color="#2196F3"></button>
+
+            <button class="color red" data-color="#F44336"></button>
+
+            <button class="color green" data-color="#4CAF50"></button>
+
+            <button class="color yellow" data-color="#FFC107"></button>
+
+            <button class="color white" data-color="#FFFFFF"></button>
+
+        </div>
+
+        <div class="brush">
+
+            <label>Brush Size</label>
+
+            <input
+                type="range"
+                id="brushSize"
+                min="2"
+                max="30"
+                value="8">
+
+        </div>
+
+        <button id="clearBtn">
+            Clear Canvas
+        </button>
+
+        <button id="saveBtn">
+            Save Image
+        </button>
+
+        <div id="mode">
+            Mode : Waiting...
+        </div>
+
+    </div>
+
+
+    <div class="canvasContainer">
+
+        <video
+            id="video"
+            autoplay
+            playsinline>
+        </video>
+
+        <canvas id="outputCanvas"></canvas>
+
+    </div>
+
+</div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="train.js"></script>
+
+</body>
+</html> 
