@@ -80,7 +80,7 @@ export default function Admin() {
               : 'Reports unavailable or no data'}
           </pre>
           {!data.enabled ? (
-            <p>Connect Atlas to manage content and feedback.</p>
+            <p>Connect Netlify Blobs or Atlas to manage content and feedback.</p>
           ) : (
             <>
               <form

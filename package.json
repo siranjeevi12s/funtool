@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^6.0.0",
+    "@netlify/blobs": "^11.1.15",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

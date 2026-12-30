@@ -6,7 +6,13 @@ const server = spawn(
   'node',
   ['node_modules/next/dist/bin/next', 'start', '-p', '3102', '-H', '127.0.0.1'],
   {
-    env: { ...process.env, ADMIN_SECRET: token, MONGODB_URI: '', GA_PROPERTY_ID: '' },
+    env: {
+      ...process.env,
+      ADMIN_SECRET: token,
+      FUNVERSE_BLOBS: 'false',
+      MONGODB_URI: '',
+      GA_PROPERTY_ID: '',
+    },
     stdio: 'ignore',
   },
 )

@@ -1,3 +1,4 @@
+import { storageEnabled } from '../../lib/db'
 import { notFound } from 'next/navigation'
 import { activities, legal, tr } from '../../lib/catalog'
 import { ActivityPage } from '../../components/activity'
@@ -49,7 +50,7 @@ export default async function Page({ params }: Input) {
   return (
     <main className="game panel stack">
       <LegalText slug={slug} />
-      {slug === 'contact' && <Feedback enabled={!!process.env.MONGODB_URI} />}
+      {slug === 'contact' && <Feedback enabled={storageEnabled()} />}
     </main>
   )
 }

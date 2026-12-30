@@ -1,7 +1,13 @@
 import { timingSafeEqual } from 'node:crypto'
-import { ObjectId } from 'mongodb'
 import { revalidatePath } from 'next/cache'
-import { db, settings } from '../../../lib/db'
+import {
+  settings,
+  saveSettings,
+  storageEnabled,
+  submitFeedback,
+  recentFeedback,
+  deleteFeedback,
+} from '../../../lib/db'
 import { reports } from '../../../lib/reports'
 import { activities, Config } from '../../../lib/catalog'
 const buckets = new Map<string, number>()
@@ -57,7 +63,7 @@ export async function POST(req: Request) {
     if (action === 'feedback') {
       if (typeof value !== 'string' || !value.trim() || value.length > 1000) return fail(400)
       if (count >= 5) return fail(429)
-      await db().collection('feedback').insertOne({ message: value.trim(), created: new Date() })
+      await submitFeedback(value.trim())
       return Response.json({ ok: true })
     }
     const secret = process.env.ADMIN_SECRET
@@ -67,23 +73,17 @@ export async function POST(req: Request) {
     if (given.length !== expected.length || !timingSafeEqual(given, expected)) return fail(401)
     if (action === 'save') {
       if (!valid(value)) return fail(422)
-      await db()
-        .collection<{ _id: string; value: Config }>('configuration')
-        .updateOne({ _id: 'site' }, { $set: { value } }, { upsert: true })
+      await saveSettings(value)
       revalidatePath('/', 'layout')
-    } else if (action === 'delete' && typeof value === 'string' && ObjectId.isValid(value))
-      await db()
-        .collection('feedback')
-        .deleteOne({ _id: new ObjectId(value) })
-    else if (action !== 'load') return fail(400)
-    const enabled = !!process.env.MONGODB_URI
+    } else if (action === 'delete' && typeof value === 'string') {
+      if (!(await deleteFeedback(value))) return fail(400)
+    } else if (action !== 'load') return fail(400)
+    const enabled = storageEnabled()
     return Response.json(
       {
         enabled,
         config: enabled ? await settings() : {},
-        feedback: enabled
-          ? await db().collection('feedback').find().sort({ created: -1 }).limit(50).toArray()
-          : [],
+        feedback: enabled ? await recentFeedback() : [],
         reports: await reports(),
       },
       { headers: { 'Cache-Control': 'private,no-store' } },
