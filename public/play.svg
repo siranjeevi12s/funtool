@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 370">
+<defs>
+<linearGradient id="v" x2=".35" y2="1"><stop stop-color="#c2a8ff"/><stop offset=".35" stop-color="#9569ff"/><stop offset="1" stop-color="#5932dc"/></linearGradient>
+<linearGradient id="d" x2=".3" y2="1"><stop stop-color="#54418b"/><stop offset="1" stop-color="#201747"/></linearGradient>
+<linearGradient id="y" x2=".3" y2="1"><stop stop-color="#fff596"/><stop offset=".5" stop-color="#ffcd30"/><stop offset="1" stop-color="#ff9017"/></linearGradient>
+<linearGradient id="p" x2=".4" y2="1"><stop stop-color="#ffb4c4"/><stop offset=".45" stop-color="#ff5a93"/><stop offset="1" stop-color="#fa245f"/></linearGradient>
+<filter id="s" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dy="15" stdDeviation="10" flood-color="#5732ad" flood-opacity=".25"/></filter>
+<path id="pad" d="M-89 -87Q-157 -92 -173 35T-92 96L-61 58H61L92 96Q189 162 173 35T89 -87Z"/>
+<path id="plus" d="M-12 -33H12V-12H33V12H12V33H-12V12H-33V-12H-12Z" stroke-linejoin="round" stroke-width="6"/>
+<path id="star" d="M0 -25Q2 -2 22 0Q2 2 0 25Q-2 2 -22 0Q-2 -2 0 -25"/>
+<g id="coin"><ellipse rx="29" ry="38" cx="6" fill="#ec8316"/><ellipse rx="29" ry="38" fill="url(#y)" stroke="#ffe973" stroke-width="3"/><ellipse rx="21" ry="29" fill="#ffac1e" stroke="#ef8718" stroke-width="2"/><path d="M0 -21L5 -6L16 -4L8 6L10 18L0 11L-10 18L-8 6L-16 -4L-5 -6Z" fill="#fff079"/></g>
+</defs>
+<g transform="rotate(-15 290 190)" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="290" cy="190" rx="275" ry="98"/><circle cx="290" cy="190" r="166" stroke-dasharray="6 8"/></g>
+<g filter="url(#s)">
+<g transform="translate(290 176) rotate(-13)">
+<rect x="-130" y="-100" width="81" height="40" rx="15" fill="url(#d)"/><rect x="49" y="-100" width="81" height="40" rx="15" fill="url(#d)"/>
+<use href="#pad" y="18" fill="#3921ae"/><use href="#pad" y="10" fill="#4824be"/><use href="#pad" fill="url(#v)" stroke="#b394ff" stroke-width="3"/>
+<path d="M-134 -60Q-115 -84 -88 -82H83" fill="none" stroke="#e9daff" stroke-linecap="round" stroke-width="5"/>
+<g transform="translate(-99 -10)"><circle r="51" fill="#623bd7"/><circle r="49" fill="#8158ed"/><use href="#plus" y="6" fill="#191137" stroke="#191137"/><use href="#plus" fill="url(#d)" stroke="#41306d"/></g>
+<g stroke="#4f2bb9" stroke-width="5">
+<circle cx="100" cy="-44" r="17" fill="url(#y)"/><circle cx="100" cy="20" r="17" fill="#50e9cc"/><circle cx="68" cy="-12" r="17" fill="#6cd9ff"/><circle cx="132" cy="-12" r="17" fill="url(#p)"/></g>
+<g fill="white" opacity=".75"><ellipse cx="96" cy="-50" rx="6" ry="3"/><ellipse cx="96" cy="14" rx="6" ry="3"/><ellipse cx="64" cy="-18" rx="6" ry="3"/><ellipse cx="128" cy="-18" rx="6" ry="3"/></g>
+<rect x="-29" y="13" width="23" height="10" rx="5" fill="#352376"/><rect x="6" y="13" width="23" height="10" rx="5" fill="#352376"/>
+<path d="M-9 -50L14 -36L-9 -22Z" fill="white" stroke="white" stroke-linejoin="round" stroke-width="5"/>
+</g>
+<use href="#coin" transform="translate(94 105) rotate(25)"/><use href="#coin" transform="translate(485 292) rotate(-28) scale(.8)"/>
+<g transform="translate(489 81) rotate(16)"><path d="M0 38Q-66 -8 -33 -29Q-15 -39 0 -21Q15 -39 33 -29Q66 -8 0 38" fill="url(#p)" stroke="#ee376b" stroke-width="3"/><path d="M-32 -13Q-28 -24 -19 -22" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M91 237L56 291H84L74 334L127 266H98L119 237Z" fill="url(#y)" stroke="#ffac20" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<use href="#star" x="191" y="48" fill="#8252fb"/><use href="#star" x="529" y="192" fill="#ffbf2a"/><use href="#star" x="343" y="313" fill="#9767ff"/><use href="#star" x="52" y="194" fill="white"/>
+<path d="M135 177L113 161M130 192L104 189M460 137L482 129" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</svg>
