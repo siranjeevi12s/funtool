@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     'Play quick games, measure your reaction speed and solve a new brain puzzle every day. Free, with no account required.',
   alternates: { canonical: '/' },
   openGraph: { title: 'FunVerse • Discover. Play. Challenge Yourself.', url: '/', type: 'website' },
+  ...(process.env.NEXT_PUBLIC_AD_CLIENT
+    ? { other: { 'google-adsense-account': process.env.NEXT_PUBLIC_AD_CLIENT } }
+    : {}),
 }
 export default async function Layout({ children }: { children: React.ReactNode }) {
   return (
